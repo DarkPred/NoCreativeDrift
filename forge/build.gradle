@@ -60,6 +60,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:simplyjetpacks-251792:5722115") //1.20.1-2.10.0.0
     compileOnly fg.deobf("maven.modrinth:cucumber:7.0.12")
     compileOnly fg.deobf("maven.modrinth:iron-jetpacks:${iron_jetpacks_version}")
+    compileOnly fg.deobf("maven.modrinth:mekanism:${mekanism_version}")
 }
 
 jar.finalizedBy('reobfJar')
@@ -81,6 +82,7 @@ modrinth {
     debugMode = true
     dependencies {
         optional.project("iron-jetpacks")
+        optional.project("mekanism")
     }
     changelog.set(rootProject.file("CHANGELOG.md").text)
 }

@@ -2,6 +2,7 @@ package com.github.darkpred.nocreativedrift;
 
 import com.blakebr0.ironjetpacks.util.JetpackUtils;
 import com.google.auto.service.AutoService;
+import mekanism.common.item.interfaces.IJetpackItem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.ModList;
@@ -12,15 +13,28 @@ import tomson124.simplyjetpacks.util.JetpackUtil;
 public class ForgeDriftUtil extends DriftUtil {
     private final boolean simplyJetpacksLoaded;
     private final boolean ironJetpacksLoaded;
+    private final boolean mekanismLoaded;
 
     public ForgeDriftUtil() {
         simplyJetpacksLoaded = ModList.get().getModFileById("simplyjetpacks") != null;
         ironJetpacksLoaded = ModList.get().getModFileById("ironjetpacks") != null;
+        mekanismLoaded = ModList.get().getModFileById("mekanism") != null;
     }
 
     @Override
     protected boolean isJetpackOn(Player player) {
-        return isIronJetpackOn(player) || isSimplyJetpackOn(player);
+        return isMekanismJetpackOn(player) || isIronJetpackOn(player) || isSimplyJetpackOn(player);
+    }
+
+    private boolean isMekanismJetpackOn(Player player) {
+        if (mekanismLoaded) {
+            ItemStack itemStack = IJetpackItem.getPrimaryJetpack(player);
+            if (!itemStack.isEmpty()) {
+                IJetpackItem.JetpackMode mode = ((IJetpackItem) itemStack.getItem()).getJetpackMode(itemStack);
+                return mode == IJetpackItem.JetpackMode.NORMAL || mode == IJetpackItem.JetpackMode.HOVER;
+            }
+        }
+        return false;
     }
 
     private boolean isIronJetpackOn(Player player) {
