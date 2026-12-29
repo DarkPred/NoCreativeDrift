@@ -34,6 +34,13 @@ repositories {
         }
     }
     maven {
+        name = "Somethingcatchy"
+        url = "https://registry.somethingcatchy.net/repository/maven-public/"
+        content {
+            includeGroup("com.possible-triangle") // FlightLib
+        }
+    }
+    maven {
         name 'Gegy'
         url 'https://maven.gegy.dev'
     }

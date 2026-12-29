@@ -62,6 +62,10 @@ dependencies {
     compileOnly fg.deobf(libs.cucumber.get())
     compileOnly fg.deobf(libs.iron.jetpacks.get())
     compileOnly fg.deobf(libs.mekanism.get())
+    compileOnly fg.deobf(libs.flightlib.forge.get())
+    compileOnly fg.deobf(libs.wooden.jetpack.get())
+    compileOnly fg.deobf(libs.builders.jetpack.forge.get())
+    compileOnly fg.deobf(libs.create.stuff.additions.forge.get())
 }
 
 jar.finalizedBy('reobfJar')
@@ -86,6 +90,10 @@ modrinth {
     dependencies {
         optional.project("iron-jetpacks")
         optional.project("mekanism")
+        optional.project("create-jetpack")
+        optional.project("wooden-jetpack")
+        optional.project("builders-jetpack-mod")
+        optional.project("create-stuff-additions")
     }
     changelog.set(rootProject.file("CHANGELOG.md").text)
 }
@@ -101,7 +109,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
-    mainFile.addOptional("simply-jetpacks-2", "iron-jetpacks", "mekanism")
+    mainFile.addOptional("simply-jetpacks-2", "iron-jetpacks", "mekanism", "builders-jetpack-mod")
 }
 
 tasks.named("publish") {

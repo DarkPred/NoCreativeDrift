@@ -22,6 +22,15 @@ simplyjetpacks = "5722115" # 1.20.1-2.10.0.0
 cucumber = "7.0.12"
 iron-jetpacks = "7.0.6"
 mekanism = "10.4.16.80"
+flightlib = "2.2.3" # Bundled with Create Jetpack
+wooden-jetpack = "GoEwhogV" # 1.0.0
+builders-jetpack-forge = "2.2-1.20.1"
+builders-jetpack-fabric = "1.5.1+1.20.1" # Different mod than forge
+powered-jetpacks = "1.0.6"
+energy = "3.0.0" # Needed for Powered Jetpacks
+create-stuff-additions-forge = "OVWuXdC3" # 2.1.5.a
+create-stuff-additions-fabric = "GvkWGvjB" # 2.1.5.b
+modern-industrialization = "1.8.6"
 inv-move = "1.20-0.8.6"
 
 # Minimum versions players need at runtime. Every "*-min" entry is exposed to
@@ -45,6 +54,16 @@ simplyjetpacks = { module = "curse.maven:simplyjetpacks-251792", version.ref = "
 cucumber = { module = "maven.modrinth:cucumber", version.ref = "cucumber" }
 iron-jetpacks = { module = "maven.modrinth:iron-jetpacks", version.ref = "iron-jetpacks" }
 mekanism = { module = "maven.modrinth:mekanism", version.ref = "mekanism" }
+flightlib-forge = { module = "com.possible-triangle:flightlib-forge", version.ref = "flightlib" }
+flightlib-fabric = { module = "com.possible-triangle:flightlib-fabric", version.ref = "flightlib" }
+wooden-jetpack = { module = "maven.modrinth:wooden-jetpack", version.ref = "wooden-jetpack" }
+builders-jetpack-forge = { module = "maven.modrinth:builders-jetpack-mod", version.ref = "builders-jetpack-forge" }
+builders-jetpack-fabric = { module = "maven.modrinth:builders-jetpack", version.ref = "builders-jetpack-fabric" }
+powered-jetpacks = { module = "maven.modrinth:powered-jetpacks", version.ref = "powered-jetpacks" }
+energy = { module = "teamreborn:energy", version.ref = "energy" }
+create-stuff-additions-forge = { module = "maven.modrinth:create-stuff-additions", version.ref = "create-stuff-additions-forge" }
+create-stuff-additions-fabric = { module = "maven.modrinth:create-stuff-additions", version.ref = "create-stuff-additions-fabric" }
+modern-industrialization = { module = "maven.modrinth:modern-industrialization", version.ref = "modern-industrialization" }
 
 [plugins]
 vanillagradle = { id = "org.spongepowered.gradle.vanilla", version.ref = "vanillagradle" }

@@ -22,7 +22,8 @@ dependencies {
             "fabric-api-base",
             "fabric-lifecycle-events-v1",
             "fabric-rendering-v1",
-            "fabric-key-binding-api-v1"
+            "fabric-key-binding-api-v1",
+            "fabric-entity-events-v1" // Needed for Modern Industrialization
     ]
     apiModules.forEach {
         modCompileOnly(fabricApi.module(it, libs.versions.fabric.api.get()))
@@ -30,6 +31,14 @@ dependencies {
     modRuntimeOnly libs.fabric.api
     modImplementation libs.midnightlib
     include libs.midnightlib
+
+    //Optional
+    modCompileOnly(libs.flightlib.fabric) { transitive = false }
+    modCompileOnly libs.builders.jetpack.fabric
+    modCompileOnly libs.powered.jetpacks
+    modCompileOnly(libs.energy) { transitive = false }
+    modCompileOnly libs.create.stuff.additions.fabric
+    modCompileOnly libs.modern.industrialization
 }
 
 loom {
@@ -68,6 +77,11 @@ modrinth {
     dependencies {
         required.project("fabric-api")
         embedded.project("midnightlib")
+        optional.project("create-jetpack")
+        optional.project("builders-jetpack")
+        optional.project("powered-jetpacks")
+        optional.project("create-stuff-additions")
+        optional.project("modern-industrialization")
     }
     changelog.set(rootProject.file("CHANGELOG.md").text)
 }

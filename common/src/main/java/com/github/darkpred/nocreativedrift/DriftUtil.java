@@ -4,9 +4,12 @@ import com.github.darkpred.nocreativedrift.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayDeque;
@@ -100,6 +103,11 @@ public abstract class DriftUtil {
     }
 
     protected abstract boolean isJetpackOn(Player player);
+
+    protected static boolean isCreateStuffJetpackFlying(Player player) {
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        return chest.getTag() != null && chest.getTag().getBoolean("isFlying") && BuiltInRegistries.ITEM.getKey(chest.getItem()).getNamespace().equals("create_sa");
+    }
 
     public Drift getCurDrift() {
         Drift ret = driftDeque.peek();

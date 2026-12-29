@@ -1,2 +1,2 @@
-- Reworked internals
-- Improved compatibility with controllers and other movement mods
+- Added jetpack support on Forge for Create Jetpack, Wooden Jetpack, Builders' Jetpack Mod and Create Stuff 'N Additions
+- Added jetpack support on Fabric for Create Jetpack, Builders Jetpack, Powered Jetpacks, Create Stuff 'N Additions and Modern Industrialization
