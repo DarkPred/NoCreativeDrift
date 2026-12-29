@@ -9,7 +9,7 @@ public interface ClientConfig {
 
     boolean enableHudFading();
 
-    boolean enableNonCreativeDrift();
+    boolean disableNonCreativeDrift();
 
     boolean disableJetpackDrift();
 

@@ -48,7 +48,7 @@ public abstract class DriftUtil {
     public void onClientPlayerTick(LocalPlayer player) {
         hudOpacity = Math.max(hudOpacity - 0.05f, 0);
         // Making sure that the player is creative flying
-        if ((CONFIG.enableNonCreativeDrift() || player.isCreative()) && player.getAbilities().flying) {
+        if ((CONFIG.disableNonCreativeDrift() || player.isCreative()) && player.getAbilities().flying) {
             stopDrift(player);
         }
         if (CONFIG.disableJetpackDrift() && isJetpackOn(player)) {

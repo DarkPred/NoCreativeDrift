@@ -43,7 +43,7 @@ public class ForgeClientConfig implements ClientConfig {
         DISABLE_JETPACK_DRIFT = entry("disableJetpackDrift", true,
                 "Disable the drift on jetpacks");
         DISABLE_NON_CREATIVE_DRIFT = entry("disableNonCreativeDrift", true,
-                "Enable the drift during non creative flight (e.g. Angel Ring mod)");
+                "Disable the drift during non creative flight (e.g. Angel Ring mod)");
 
         BUILDER.pop();
         BUILDER.push("other");
@@ -88,8 +88,8 @@ public class ForgeClientConfig implements ClientConfig {
     }
 
     @Override
-    public boolean enableNonCreativeDrift() {
-        return !DISABLE_NON_CREATIVE_DRIFT.get();
+    public boolean disableNonCreativeDrift() {
+        return DISABLE_NON_CREATIVE_DRIFT.get();
     }
 
     @Override

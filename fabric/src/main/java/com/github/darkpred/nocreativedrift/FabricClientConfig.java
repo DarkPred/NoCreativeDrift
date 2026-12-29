@@ -17,7 +17,9 @@ public class FabricClientConfig extends MidnightConfig implements ClientConfig {
     @Entry
     public static boolean enableHudFading;
     @Entry
-    public static boolean disableNonCreativeDrift;
+    public static boolean disableJetpackDrift = true;
+    @Entry
+    public static boolean disableNonCreativeDrift = true;
     @Entry(min = 0, max = 3)
     public static int driftStrength = 3;
 
@@ -42,13 +44,13 @@ public class FabricClientConfig extends MidnightConfig implements ClientConfig {
     }
 
     @Override
-    public boolean enableNonCreativeDrift() {
-        return !disableNonCreativeDrift;
+    public boolean disableNonCreativeDrift() {
+        return disableNonCreativeDrift;
     }
 
     @Override
     public boolean disableJetpackDrift() {
-        return false;
+        return disableJetpackDrift;
     }
 
     @Override
