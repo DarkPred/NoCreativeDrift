@@ -1,0 +1,54 @@
+[versions]
+# Gradle plugins
+loom = "1.7-SNAPSHOT"
+moddev = "2.0.36-beta"
+idea-ext = "1.1.7"
+minotaur = "2.+"
+curseforgegradle = "1.1.25"
+
+# Platform
+fabric-loader = "0.16.7"
+fabric-api = "0.105.0+1.21.1"
+neoforge = "21.1.66"
+neo-form = "1.21-20240613.152323"
+parchment = "2024.07.28"
+
+# Required
+auto-service = "1.1.1"
+midnightlib = "1.6.3-fabric"
+
+# Optional integrations
+mekanism = "10.7.7.64"
+iron-jetpacks = "8.0.4"
+powered-jetpacks = "1.0.6" # 1.1.0 (1.21.1) needs a newer loom
+energy = "4.1.0" # Needed for Powered Jetpacks
+modern-industrialization = "2.5.14"
+
+# Minimum versions players need at runtime. Every "*-min" entry is exposed to
+# fabric.mod.json and neoforge.mods.toml as a snake_case placeholder, e.g. neoforge-min -> ${neoforge_min}
+fabric-loader-min = "0.16.3"
+neoforge-min = "21.1"
+neoforge-loader-min = "4"
+
+[libraries]
+# Platform
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+
+# Required
+auto-service = { module = "com.google.auto.service:auto-service", version.ref = "auto-service" }
+midnightlib = { module = "maven.modrinth:midnightlib", version.ref = "midnightlib" }
+
+# Optional
+mekanism = { module = "maven.modrinth:mekanism", version.ref = "mekanism" }
+iron-jetpacks = { module = "maven.modrinth:iron-jetpacks", version.ref = "iron-jetpacks" }
+powered-jetpacks = { module = "maven.modrinth:powered-jetpacks", version.ref = "powered-jetpacks" }
+energy = { module = "teamreborn:energy", version.ref = "energy" }
+modern-industrialization = { module = "maven.modrinth:modern-industrialization", version.ref = "modern-industrialization" }
+
+[plugins]
+loom = { id = "fabric-loom", version.ref = "loom" }
+moddev = { id = "net.neoforged.moddev", version.ref = "moddev" }
+idea-ext = { id = "org.jetbrains.gradle.plugin.idea-ext", version.ref = "idea-ext" }
+minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
+curseforgegradle = { id = "net.darkhax.curseforgegradle", version.ref = "curseforgegradle" }

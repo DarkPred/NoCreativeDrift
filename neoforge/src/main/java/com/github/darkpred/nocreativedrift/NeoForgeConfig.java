@@ -31,7 +31,7 @@ public class NeoForgeConfig {
                 "Enable a hud message that displays the current drift strength", "I recommend this if enableToggleKeyBind is set to true");
         ENABLE_HUD_FADING = entry("enableHudFading", false,
                 "If enabled the hud message will only be visible for a few seconds after changing the strength");
-        HUD_OFFSET = entry("hudOffset", 0.4, 0, 0.95,
+        HUD_OFFSET = entry("hudOffset", 0.3, 0, 0.95,
                 "Vertical position of the hud message on the left side (0 is top, 0.95 is bottom)");
 
         builder.pop();
@@ -40,7 +40,7 @@ public class NeoForgeConfig {
         DISABLE_JETPACK_DRIFT = entry("disableJetpackDrift", true,
                 "Disable the drift on jetpacks");
         DISABLE_NON_CREATIVE_DRIFT = entry("disableNonCreativeDrift", true,
-                "Enable the drift during non creative flight (e.g. Angel Ring mod)");
+                "Disable the drift during non creative flight (e.g. Angel Ring mod)");
 
         builder.pop();
         builder.push("other");
