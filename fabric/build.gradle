@@ -66,7 +66,7 @@ loom {
 }
 
 modrinth {
-    token = System.getenv("MODRINTH_TOKEN") ?: "no value"
+    token = "${project.findProperty("MODRINTH_TOKEN") ?: "no value"}"
     projectId = "VPrmY5T9"
     versionNumber.set("$minecraft_version-$mod_version-${project.name}")
     versionType.set("release")
@@ -88,7 +88,7 @@ modrinth {
 tasks.register('publishCurseForge', TaskPublishCurseForge) {
     group = "publishing"
     description = "Publishes jar to CurseForge"
-    apiToken = System.getenv("CURSEFORGE_TOKEN") ?: "no value"
+    apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
     var mainFile = upload(395069, tasks.remapJar)
     mainFile.addGameVersion(game_versions.split(","))
