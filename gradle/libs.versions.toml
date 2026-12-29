@@ -1,0 +1,55 @@
+[versions]
+# Gradle plugins
+vanillagradle = "0.2.1-SNAPSHOT"
+loom = "1.7-SNAPSHOT"
+forgegradle = "[6.0,6.2)"
+mixingradle = "0.7-SNAPSHOT"
+minotaur = "2.+"
+curseforgegradle = "1.1.25"
+
+# Platform
+fabric-loader = "0.16.5"
+fabric-api = "0.92.2+1.20.1"
+forge = "1.20.1-47.4.0"
+parchment = "2023.09.03"
+
+# Required
+auto-service = "1.1.1"
+midnightlib = "1.4.1-fabric"
+
+# Optional integrations
+simplyjetpacks = "5722115" # 1.20.1-2.10.0.0
+cucumber = "7.0.12"
+iron-jetpacks = "7.0.6"
+mekanism = "10.4.16.80"
+inv-move = "1.20-0.8.6"
+
+# Minimum versions players need at runtime. Every "*-min" entry is exposed to
+# fabric.mod.json and mods.toml as a snake_case placeholder, e.g. forge-min -> ${forge_min}
+fabric-loader-min = "0.15.0"
+forge-min = "47"
+forge-loader-min = "47"
+
+[libraries]
+# Platform
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+forge = { module = "net.minecraftforge:forge", version.ref = "forge" }
+
+# Required
+auto-service = { module = "com.google.auto.service:auto-service", version.ref = "auto-service" }
+midnightlib = { module = "maven.modrinth:midnightlib", version.ref = "midnightlib" }
+
+# Optional
+simplyjetpacks = { module = "curse.maven:simplyjetpacks-251792", version.ref = "simplyjetpacks" }
+cucumber = { module = "maven.modrinth:cucumber", version.ref = "cucumber" }
+iron-jetpacks = { module = "maven.modrinth:iron-jetpacks", version.ref = "iron-jetpacks" }
+mekanism = { module = "maven.modrinth:mekanism", version.ref = "mekanism" }
+
+[plugins]
+vanillagradle = { id = "org.spongepowered.gradle.vanilla", version.ref = "vanillagradle" }
+loom = { id = "fabric-loom", version.ref = "loom" }
+forgegradle = { id = "net.minecraftforge.gradle", version.ref = "forgegradle" }
+mixingradle = { id = "org.spongepowered.mixin", version.ref = "mixingradle" }
+minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
+curseforgegradle = { id = "net.darkhax.curseforgegradle", version.ref = "curseforgegradle" }

@@ -83,6 +83,11 @@ jar {
     }
 }
 
+// Every "*-min" version in libs.versions.toml, keyed in snake_case (fabric-loader-min -> fabric_loader_min)
+def libsCatalog = extensions.getByType(VersionCatalogsExtension).named("libs")
+def minDependencyVersions = libsCatalog.versionAliases.findAll { it.endsWith(".min") }.collectEntries { alias ->
+    [(alias.replaceAll(/[.-]/, "_")): libsCatalog.findVersion(alias).get().requiredVersion]
+}
 
 processResources {
     def expandProps = [
@@ -91,22 +96,15 @@ processResources {
             "minecraft_version"            : minecraft_version,
             "minecraft_version_range_lower": minecraft_version_range_lower,
             "minecraft_version_range_upper": minecraft_version_range_upper,
-            "fabric_version"               : fabric_api_version,
-            "fabric_loader_version"        : fabric_loader_version,
-            "fabric_loader_version_range"  : fabric_loader_version_range,
             "mod_name"                     : mod_name,
             "mod_author"                   : mod_author,
             "mod_id"                       : mod_id,
             "mod_license"                  : mod_license,
             "mod_description"              : mod_description,
-            "forge_version_range"          : forge_version_range,
-            "forge_loader_version_range"   : forge_loader_version_range,
-            "neoforge_version"             : neoforge_version,
-            "neoforge_loader_version_range": neoforge_loader_version_range,
             "java_version"                 : java_version
-    ]
+    ] + minDependencyVersions
 
-    filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {
+    filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', '*.mixins.json']) {
         expand expandProps
     }
     inputs.properties(expandProps)

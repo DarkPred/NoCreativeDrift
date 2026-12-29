@@ -2,10 +2,10 @@ import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 plugins {
     id 'multiloader-loader'
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
-    id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
-    id "com.modrinth.minotaur" version "2.+"
-    id "net.darkhax.curseforgegradle" version "1.1.25"
+    alias(libs.plugins.forgegradle)
+    alias(libs.plugins.mixingradle)
+    alias(libs.plugins.minotaur)
+    alias(libs.plugins.curseforgegradle)
 }
 
 minecraft {
@@ -53,14 +53,15 @@ minecraft {
 sourceSets.main.resources.srcDir 'src/generated/resources'
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    minecraft libs.forge
 
-    compileOnly(annotationProcessor('com.google.auto.service:auto-service:1.1.1'))
+    compileOnly libs.auto.service
+    annotationProcessor libs.auto.service
 
-    compileOnly fg.deobf("curse.maven:simplyjetpacks-251792:5722115") //1.20.1-2.10.0.0
-    compileOnly fg.deobf("maven.modrinth:cucumber:7.0.12")
-    compileOnly fg.deobf("maven.modrinth:iron-jetpacks:${iron_jetpacks_version}")
-    compileOnly fg.deobf("maven.modrinth:mekanism:${mekanism_version}")
+    compileOnly fg.deobf(libs.simplyjetpacks.get())
+    compileOnly fg.deobf(libs.cucumber.get())
+    compileOnly fg.deobf(libs.iron.jetpacks.get())
+    compileOnly fg.deobf(libs.mekanism.get())
 }
 
 jar.finalizedBy('reobfJar')
@@ -78,6 +79,8 @@ modrinth {
     versionType.set("release")
     uploadFile.set(tasks.jar)
     versionName = "$mod_version for Forge $minecraft_version"
+    // NeoForge 1.20.1 can load Forge mods
+    loaders = ["forge", "neoforge"]
     gameVersions = game_versions.split(",").toList()
     debugMode = true
     dependencies {
@@ -94,6 +97,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     var mainFile = upload(395069, tasks.jar)
     mainFile.addGameVersion(game_versions.split(","))
     mainFile.addEnvironment("Client")
+    mainFile.addModLoader("Forge", "NeoForge")
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
