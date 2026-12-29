@@ -1,24 +1,26 @@
 package com.github.darkpred.nocreativedrift;
 
+import com.github.darkpred.nocreativedrift.compat.JetpackCompat;
 import com.github.darkpred.nocreativedrift.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Supplier;
 
 import static com.github.darkpred.nocreativedrift.platform.Services.CONFIG;
 
 public abstract class DriftUtil {
     private final Deque<Drift> driftDeque = new ArrayDeque<>();
+    private final Map<String, JetpackCompat> jetpackCompats = new LinkedHashMap<>();
     protected boolean keyJumpPressed = false;
     protected boolean keySneakPressed = false;
     protected boolean keyToggleDriftPressed = false;
@@ -58,7 +60,6 @@ public abstract class DriftUtil {
     }
 
     private void stopDrift(LocalPlayer player) {
-        Vec3 motion = player.getDeltaMovement();
         //If no movement keys are pressed slow down player. Seems to work fine with pistons and stuff
         stopHorizontalDrift(player);
         if (!CONFIG.disableVerticalDrift()) {
@@ -108,11 +109,28 @@ public abstract class DriftUtil {
         return player.input.shiftKeyDown;
     }
 
-    protected abstract boolean isJetpackOn(Player player);
+    protected abstract boolean isModLoaded(String modId);
 
-    protected static boolean isCreateStuffJetpackFlying(Player player) {
-        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        return chest.getTag() != null && chest.getTag().getBoolean("isFlying") && BuiltInRegistries.ITEM.getKey(chest.getItem()).getNamespace().equals("create_sa");
+    protected void addJetpackCompat(String modId, Supplier<JetpackCompat> compat) {
+        if (isModLoaded(modId)) {
+            jetpackCompats.put(modId, compat.get());
+        }
+    }
+
+    private boolean isJetpackOn(LocalPlayer player) {
+        Iterator<Map.Entry<String, JetpackCompat>> iterator = jetpackCompats.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<String, JetpackCompat> entry = iterator.next();
+            try {
+                if (entry.getValue().isJetpackOn(player)) {
+                    return true;
+                }
+            } catch (LinkageError | RuntimeException e) {
+                NoCreativeDriftMod.LOGGER.error("Disabling jetpack support for {} because of an error", entry.getKey(), e);
+                iterator.remove();
+            }
+        }
+        return false;
     }
 
     public Drift getCurDrift() {

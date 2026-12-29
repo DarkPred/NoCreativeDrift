@@ -1,4 +1,5 @@
 ## Added
+- If there is an issue with a jetpack mod the compatibility will be disabled and the error logged
 - Added jetpack support on Forge for Create Jetpack, Wooden Jetpack, Builders' Jetpack Mod and Create Stuff 'N Additions
 - Added jetpack support on Fabric for Create Jetpack, Builders Jetpack, Powered Jetpacks, Create Stuff 'N Additions and Modern Industrialization
 - Added the disableJetpackDrift config option on Fabric
