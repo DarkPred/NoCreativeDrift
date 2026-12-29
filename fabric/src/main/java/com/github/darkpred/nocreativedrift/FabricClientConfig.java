@@ -16,6 +16,8 @@ public class FabricClientConfig extends MidnightConfig implements ClientConfig {
     public static boolean enableHudMessage;
     @Entry
     public static boolean enableHudFading;
+    @Entry(min = 0, max = 0.95)
+    public static double hudOffset = 0.3;
     @Entry
     public static boolean disableJetpackDrift = true;
     @Entry
@@ -41,6 +43,11 @@ public class FabricClientConfig extends MidnightConfig implements ClientConfig {
     @Override
     public boolean enableHudFading() {
         return enableHudFading;
+    }
+
+    @Override
+    public double hudOffset() {
+        return hudOffset;
     }
 
     @Override

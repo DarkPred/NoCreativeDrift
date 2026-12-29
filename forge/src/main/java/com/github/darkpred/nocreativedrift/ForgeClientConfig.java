@@ -34,7 +34,7 @@ public class ForgeClientConfig implements ClientConfig {
                 "Enable a hud message that displays the current drift strength", "I recommend this if enableToggleKeyBind is set to true");
         ENABLE_HUD_FADING = entry("enableHudFading", false,
                 "If enabled the hud message will only be visible for a few seconds after changing the strength");
-        HUD_OFFSET = entry("hudOffset", 0.4, 0, 0.95,
+        HUD_OFFSET = entry("hudOffset", 0.3, 0, 0.95,
                 "Vertical position of the hud message on the left side (0 is top, 0.95 is bottom)");
 
         BUILDER.pop();
@@ -85,6 +85,11 @@ public class ForgeClientConfig implements ClientConfig {
     @Override
     public boolean enableHudFading() {
         return ENABLE_HUD_FADING.get();
+    }
+
+    @Override
+    public double hudOffset() {
+        return HUD_OFFSET.get();
     }
 
     @Override

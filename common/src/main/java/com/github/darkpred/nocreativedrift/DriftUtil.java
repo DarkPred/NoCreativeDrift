@@ -35,6 +35,9 @@ public abstract class DriftUtil {
     }
 
     public void toggleDrift(boolean toggleDown) {
+        if (!CONFIG.enableToggleKeyBind()) {
+            return;
+        }
         if (keyToggleDriftPressed != toggleDown) {
             if (!keyToggleDriftPressed) {
                 driftDeque.add(driftDeque.pop());
@@ -48,10 +51,8 @@ public abstract class DriftUtil {
     public void onClientPlayerTick(LocalPlayer player) {
         hudOpacity = Math.max(hudOpacity - 0.05f, 0);
         // Making sure that the player is creative flying
-        if ((CONFIG.disableNonCreativeDrift() || player.isCreative()) && player.getAbilities().flying) {
-            stopDrift(player);
-        }
-        if (CONFIG.disableJetpackDrift() && isJetpackOn(player)) {
+        boolean isFlying = (CONFIG.disableNonCreativeDrift() || player.isCreative()) && player.getAbilities().flying;
+        if (isFlying || CONFIG.disableJetpackDrift() && isJetpackOn(player)) {
             stopDrift(player);
         }
     }
@@ -69,13 +70,13 @@ public abstract class DriftUtil {
 
         if (keyJumpPressed && !isJumpPressed(player)) {
             //Multiplier only applied once but that's fine because there is barely any drift anyway
-            player.setDeltaMovement(motion.x, motion.y * getCurDrift().getMulti(), motion.z);
+            stopVerticalDrift(player);
             keyJumpPressed = false;
         } else if (isJumpPressed(player)) {
             keyJumpPressed = true;
         }
         if (keySneakPressed && !isSneakPressed(player)) {
-            player.setDeltaMovement(motion.x, motion.y * getCurDrift().getMulti(), motion.z);
+            stopVerticalDrift(player);
             keySneakPressed = false;
         } else if (isSneakPressed(player)) {
             keySneakPressed = true;
@@ -88,6 +89,11 @@ public abstract class DriftUtil {
             Vec3 motion = player.getDeltaMovement();
             player.setDeltaMovement(motion.x * getCurDrift().getMulti(), motion.y, motion.z * getCurDrift().getMulti());
         }
+    }
+
+    private void stopVerticalDrift(LocalPlayer player) {
+        Vec3 motion = player.getDeltaMovement();
+        player.setDeltaMovement(motion.x, motion.y * getCurDrift().getMulti(), motion.z);
     }
 
     protected boolean horizontalControlsUsed(LocalPlayer player) {
@@ -125,7 +131,7 @@ public abstract class DriftUtil {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        int yPosition = (int) (0.3 * mc.getWindow().getGuiScaledHeight());
+        int yPosition = (int) (CONFIG.hudOffset() * mc.getWindow().getGuiScaledHeight());
         int color = addOpacityToColor(hudOpacity, "EEEBF0");
         MutableComponent text = Component.translatable("hud.nocreativedrift.drift_strength", getCurDrift().getText());
         guiGraphics.drawString(mc.font, text, 2, yPosition, color);

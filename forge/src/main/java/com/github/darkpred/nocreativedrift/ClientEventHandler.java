@@ -15,8 +15,8 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void onPlayerTickEvent(PlayerTickEvent event) {
         //Ensures that the code is only run once on the logical client
-        if (event.phase == Phase.END && event.side.isClient()) {
-            Services.DRIFT_UTIL.onClientPlayerTick((LocalPlayer) event.player);
+        if (event.phase == Phase.END && event.side.isClient() && event.player instanceof LocalPlayer localPlayer) {
+            Services.DRIFT_UTIL.onClientPlayerTick(localPlayer);
         }
     }
 
