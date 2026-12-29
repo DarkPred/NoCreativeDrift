@@ -1,0 +1,4 @@
+plugins {
+    // Required for NeoGradle
+    alias(libs.plugins.idea.ext)
+}

@@ -4,65 +4,51 @@ vanillagradle = "0.2.1-SNAPSHOT"
 loom = "1.7-SNAPSHOT"
 forgegradle = "[6.0,6.2)"
 mixingradle = "0.7-SNAPSHOT"
+neogradle = "7.0.107"
+idea-ext = "1.1.7"
 minotaur = "2.+"
 curseforgegradle = "1.1.25"
 
 # Platform
 fabric-loader = "0.16.5"
-fabric-api = "0.92.2+1.20.1"
-forge = "1.20.1-47.4.0"
-parchment = "2023.09.03"
+fabric-api = "0.97.2+1.20.4"
+forge = "1.20.4-49.1.12"
+neoforge = "20.4.237"
+parchment = "2024.04.14"
 
 # Required
 auto-service = "1.1.1"
-midnightlib = "1.4.1-fabric"
+midnightlib = "1.5.3-fabric"
 
 # Optional integrations
-simplyjetpacks = "5722115" # 1.20.1-2.10.0.0
-cucumber = "7.0.12"
-iron-jetpacks = "7.0.6"
-mekanism = "10.4.16.80"
-flightlib = "2.2.3" # Bundled with Create Jetpack
-wooden-jetpack = "GoEwhogV" # 1.0.0
-builders-jetpack-forge = "2.2-1.20.1"
-builders-jetpack-fabric = "1.5.1+1.20.1" # Different mod than forge
+mekanism = "10.5.20.41"
 powered-jetpacks = "1.0.6"
 energy = "3.0.0" # Needed for Powered Jetpacks
-create-stuff-additions-forge = "OVWuXdC3" # 2.1.5.a
-create-stuff-additions-fabric = "GvkWGvjB" # 2.1.5.b
-modern-industrialization = "1.8.6"
-inv-move = "1.20-0.8.6"
+modern-industrialization = "2.0.25"
 
 # Minimum versions players need at runtime. Every "*-min" entry is exposed to
 # fabric.mod.json and mods.toml as a snake_case placeholder, e.g. forge-min -> ${forge_min}
 fabric-loader-min = "0.15.0"
-forge-min = "47"
-forge-loader-min = "47"
+forge-min = "49"
+forge-loader-min = "49"
+neoforge-min = "20.4"
+neoforge-loader-min = "2"
 
 [libraries]
 # Platform
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
 forge = { module = "net.minecraftforge:forge", version.ref = "forge" }
+neoforge = { module = "net.neoforged:neoforge", version.ref = "neoforge" }
 
 # Required
 auto-service = { module = "com.google.auto.service:auto-service", version.ref = "auto-service" }
 midnightlib = { module = "maven.modrinth:midnightlib", version.ref = "midnightlib" }
 
 # Optional
-simplyjetpacks = { module = "curse.maven:simplyjetpacks-251792", version.ref = "simplyjetpacks" }
-cucumber = { module = "maven.modrinth:cucumber", version.ref = "cucumber" }
-iron-jetpacks = { module = "maven.modrinth:iron-jetpacks", version.ref = "iron-jetpacks" }
 mekanism = { module = "maven.modrinth:mekanism", version.ref = "mekanism" }
-flightlib-forge = { module = "com.possible-triangle:flightlib-forge", version.ref = "flightlib" }
-flightlib-fabric = { module = "com.possible-triangle:flightlib-fabric", version.ref = "flightlib" }
-wooden-jetpack = { module = "maven.modrinth:wooden-jetpack", version.ref = "wooden-jetpack" }
-builders-jetpack-forge = { module = "maven.modrinth:builders-jetpack-mod", version.ref = "builders-jetpack-forge" }
-builders-jetpack-fabric = { module = "maven.modrinth:builders-jetpack", version.ref = "builders-jetpack-fabric" }
 powered-jetpacks = { module = "maven.modrinth:powered-jetpacks", version.ref = "powered-jetpacks" }
 energy = { module = "teamreborn:energy", version.ref = "energy" }
-create-stuff-additions-forge = { module = "maven.modrinth:create-stuff-additions", version.ref = "create-stuff-additions-forge" }
-create-stuff-additions-fabric = { module = "maven.modrinth:create-stuff-additions", version.ref = "create-stuff-additions-fabric" }
 modern-industrialization = { module = "maven.modrinth:modern-industrialization", version.ref = "modern-industrialization" }
 
 [plugins]
@@ -70,5 +56,7 @@ vanillagradle = { id = "org.spongepowered.gradle.vanilla", version.ref = "vanill
 loom = { id = "fabric-loom", version.ref = "loom" }
 forgegradle = { id = "net.minecraftforge.gradle", version.ref = "forgegradle" }
 mixingradle = { id = "org.spongepowered.mixin", version.ref = "mixingradle" }
+neogradle = { id = "net.neoforged.gradle.userdev", version.ref = "neogradle" }
+idea-ext = { id = "org.jetbrains.gradle.plugin.idea-ext", version.ref = "idea-ext" }
 minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
 curseforgegradle = { id = "net.darkhax.curseforgegradle", version.ref = "curseforgegradle" }

@@ -1,0 +1,93 @@
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+
+plugins {
+    id 'multiloader-loader'
+    alias(libs.plugins.neogradle)
+    alias(libs.plugins.minotaur)
+    alias(libs.plugins.curseforgegradle)
+}
+
+def at = file('src/main/resources/META-INF/accesstransformer.cfg')
+if (at.exists()) {
+    minecraft.accessTransformers.file at
+}
+runs {
+    configureEach {
+        modSource project.sourceSets.main
+    }
+    client {
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+    }
+    server {
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        programArgument '--nogui'
+    }
+
+    gameTestServer {
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+    }
+
+    data {
+        programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+dependencies {
+    implementation libs.neoforge
+
+    compileOnly libs.auto.service
+    annotationProcessor libs.auto.service
+
+    //Optional
+    compileOnly libs.mekanism
+    compileOnly libs.modern.industrialization
+}
+
+javadoc {
+    source project(":common").sourceSets.main.allJava
+    source project.sourceSets.main.allJava
+    options.addBooleanOption('-ignore-source-errors', true)
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+modrinth {
+    token = System.getenv("MODRINTH_TOKEN") ?: "no value"
+    projectId = "VPrmY5T9"
+    versionNumber.set("$minecraft_version-$mod_version-${project.name}")
+    versionType.set("release")
+    uploadFile.set(tasks.jar)
+    versionName = "$mod_version for NeoForge $minecraft_version"
+    gameVersions = game_versions.split(",").toList()
+    debugMode = true
+    dependencies {
+        optional.project("mekanism")
+        optional.project("modern-industrialization")
+    }
+    changelog.set(rootProject.file("CHANGELOG.md").text)
+}
+tasks.register('publishCurseForge', TaskPublishCurseForge) {
+    group = "publishing"
+    description = "Publishes jar to CurseForge"
+    apiToken = System.getenv("CURSEFORGE_TOKEN") ?: "no value"
+    debugMode = true
+    var mainFile = upload(395069, tasks.jar)
+    mainFile.addGameVersion(game_versions.split(","))
+    mainFile.addEnvironment("Client")
+    mainFile.addModLoader("NeoForge")
+    mainFile.changelog = rootProject.file("CHANGELOG.md").text
+    mainFile.changelogType = "markdown"
+    mainFile.releaseType = "release"
+    mainFile.addOptional("mekanism", "modern-industrialization")
+}
+
+tasks.named("publish") {
+    finalizedBy("modrinth", "publishCurseForge")
+}

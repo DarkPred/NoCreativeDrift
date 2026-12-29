@@ -41,7 +41,6 @@
 1.20.6 1.21 1.21.1 1.21.5 26.1.2 Fabric & NeoForge
 
 [Oritech](https://modrinth.com/mod/oritech)
-1.20.4 Fabric
 1.21 1.12.1 Fabric & NeoForge
 26.1 26.1.2 NeoForge
 
