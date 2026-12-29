@@ -1,10 +1,10 @@
 # NoCreativeDrift
 
 <p align="center">
-    <a href="https://www.curseforge.com/minecraft/mc-mods/more-hitboxes">
+    <a href="https://www.curseforge.com/minecraft/mc-mods/nocreativedrift">
       <img src="http://cf.way2muchnoise.eu/full_395069_downloads.svg" alt="Curseforge Downloads">
     </a>
-    <a href="https://modrinth.com/mod/more-hitboxes">
+    <a href="https://modrinth.com/mod/nocreativedrift">
       <img src="https://img.shields.io/modrinth/dt/VPrmY5T9?style=for-the-badge&label=MODRINTH&color=1BD96A" alt="Modrinth Downloads">
     </a>
 </p>
