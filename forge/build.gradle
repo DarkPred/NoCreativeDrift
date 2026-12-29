@@ -1,3 +1,4 @@
+//file:noinspection VulnerableLibrariesLocal
 import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 plugins {

@@ -93,6 +93,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     var mainFile = upload(395069, tasks.remapJar)
     mainFile.addGameVersion(game_versions.split(","))
     mainFile.addEnvironment("Client")
+    mainFile.addModLoader("Fabric")
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
