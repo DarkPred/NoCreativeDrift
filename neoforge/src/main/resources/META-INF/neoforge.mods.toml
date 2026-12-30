@@ -27,10 +27,3 @@ type = "required"
 versionRange = "[${minecraft_version_range_lower}, ${minecraft_version_range_upper})"
 ordering = "NONE"
 side = "BOTH"
-
-[[dependencies.${ mod_id }]]
-modId = "buildersjetpackmod"
-type = "optional"
-versionRange = "[3, 4)"
-ordering = "NONE"
-side = "BOTH"

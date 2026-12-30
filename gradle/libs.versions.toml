@@ -8,22 +8,21 @@ curseforgegradle = "1.1.25"
 
 # Platform
 fabric-loader = "0.20.1"
-fabric-api = "0.161.2+26.2"
-neoforge = "26.2.0.95"
-neo-form = "26.2-2"
+fabric-api = "0.170.0+26.3"
+neoforge = "26.3.0.119"
+neo-form = "26.3-2"
 
 # Required
 auto-service = "1.1.1"
-midnightlib = "1.10.1+26.2-fabric"
+midnightlib = "1.10.1+26.3-fabric"
 
 # Optional integrations
-builders-jetpack-neoforge = "8634600" # 3.6b
-iron-jetpacks-refabricated = "lYGTkxd5" # 1.0.2
+iron-jetpacks-refabricated = "GgcCCLcC" # 1.0.2
 
 # Minimum versions players need at runtime. Every "*-min" entry is exposed to
 # fabric.mod.json and neoforge.mods.toml as a snake_case placeholder, e.g. neoforge-min -> ${neoforge_min}
-fabric-loader-min = "0.18.4"
-neoforge-min = "26.2"
+fabric-loader-min = "0.19.3"
+neoforge-min = "26.3"
 neoforge-loader-min = "4"
 
 [libraries]
@@ -36,7 +35,6 @@ auto-service = { module = "com.google.auto.service:auto-service", version.ref = 
 midnightlib = { module = "maven.modrinth:midnightlib", version.ref = "midnightlib" }
 
 # Optional
-builders-jetpack-neoforge = { module = "curse.maven:builders-jetpack-mod-933053", version.ref = "builders-jetpack-neoforge" }
 iron-jetpacks-refabricated = { module = "maven.modrinth:iron-jetpacks-refabricated", version.ref = "iron-jetpacks-refabricated" }
 
 [plugins]

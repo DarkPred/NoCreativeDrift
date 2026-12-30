@@ -46,7 +46,6 @@ dependencies {
     annotationProcessor libs.auto.service
 
     //Optional
-    compileOnly libs.builders.jetpack.neoforge
 }
 
 javadoc {
@@ -87,7 +86,6 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
-    mainFile.addOptional("builders-jetpack-mod")
 }
 
 tasks.named("publish") {

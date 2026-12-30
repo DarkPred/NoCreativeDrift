@@ -10,5 +10,5 @@ public class KeyBindList {
     public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath(NoCreativeDriftMod.MOD_ID, "main"));
     public static final KeyMapping TOGGLE_DRIFT = new KeyMapping(
             Util.makeDescriptionId("key", Identifier.fromNamespaceAndPath(NoCreativeDriftMod.MOD_ID, "toggle_drift")),
-            KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, InputConstants.KEY_C, CATEGORY);
+            KeyConflictContext.IN_GAME, InputConstants.Type.KEYBOARD, InputConstants.KEY_C, CATEGORY);
 }
