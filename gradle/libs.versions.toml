@@ -1,0 +1,48 @@
+[versions]
+# Gradle plugins
+loom = "1.7-SNAPSHOT"
+moddev = "2.0.36-beta"
+idea-ext = "1.1.7"
+minotaur = "2.+"
+curseforgegradle = "1.1.25"
+
+# Platform
+fabric-loader = "0.16.9"
+fabric-api = "0.115.0+1.21.4"
+neoforge = "21.4.76-beta"
+neo-form = "1.21.4-20241203.161809"
+parchment = "2025.01.19"
+
+# Required
+auto-service = "1.1.1"
+midnightlib = "1.6.7-fabric"
+
+# Optional integrations
+builders-jetpack-neoforge = "8634588" # 3.3b
+iron-jetpacks-refabricated = "i0ZhWCFD" # 1.0.1
+
+# Minimum versions players need at runtime. Every "*-min" entry is exposed to
+# fabric.mod.json and neoforge.mods.toml as a snake_case placeholder, e.g. neoforge-min -> ${neoforge_min}
+fabric-loader-min = "0.16.9"
+neoforge-min = "21.4"
+neoforge-loader-min = "4"
+
+[libraries]
+# Platform
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+
+# Required
+auto-service = { module = "com.google.auto.service:auto-service", version.ref = "auto-service" }
+midnightlib = { module = "maven.modrinth:midnightlib", version.ref = "midnightlib" }
+
+# Optional
+builders-jetpack-neoforge = { module = "curse.maven:builders-jetpack-mod-933053", version.ref = "builders-jetpack-neoforge" }
+iron-jetpacks-refabricated = { module = "maven.modrinth:iron-jetpacks-refabricated", version.ref = "iron-jetpacks-refabricated" }
+
+[plugins]
+loom = { id = "fabric-loom", version.ref = "loom" }
+moddev = { id = "net.neoforged.moddev", version.ref = "moddev" }
+idea-ext = { id = "org.jetbrains.gradle.plugin.idea-ext", version.ref = "idea-ext" }
+minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
+curseforgegradle = { id = "net.darkhax.curseforgegradle", version.ref = "curseforgegradle" }

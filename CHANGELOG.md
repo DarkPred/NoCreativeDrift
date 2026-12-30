@@ -1,3 +1,11 @@
-### Fixed
-- Key bind config option not working
-- Missing translation in fabric config
+## Added
+- If there is an issue with a jetpack mod the compatibility will be disabled and the error logged
+- Added jetpack support on NeoForge for Modern Industrialization, Simply Jetpacks 2, Create Jetpack, Create Stuff 'N Additions, Wooden Jetpack, Builders' Jetpack Mod, Jetlytra, SolarJet, Stellaris and Oritech
+- Added jetpack support on Fabric for Powered Jetpacks, Iron Jetpacks Refabricated, Builders Jetpack, Wooden Jetpack, Stellaris and Oritech
+- Added the disableJetpackDrift config option on Fabric
+- Added the hudOffset config option on Fabric
+
+## Fixed
+- Fixed the disableNonCreativeDrift config option working the wrong way around. It is now enabled by default
+- Fixed the drift strength sometimes being applied twice when flying with a jetpack
+- Fixed the hudOffset config option having no effect
