@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class FabricNoCreativeDriftModClient implements ClientModInitializer {
-    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(NoCreativeDriftMod.MOD_ID, "drift"));
+    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(NoCreativeDriftMod.MOD_ID, "main"));
     private static final KeyMapping toggleDrift = new KeyMapping(
             "key.nocreativedrift.toggle_drift", GLFW.GLFW_KEY_C, CATEGORY);
 

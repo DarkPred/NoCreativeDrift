@@ -2,13 +2,13 @@ import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 plugins {
     id 'multiloader-loader'
-    id 'net.neoforged.moddev'
-    id "com.modrinth.minotaur"
-    id "net.darkhax.curseforgegradle"
+    alias(libs.plugins.moddev)
+    alias(libs.plugins.minotaur)
+    alias(libs.plugins.curseforgegradle)
 }
 
 neoForge {
-    version = neoforge_version
+    version = libs.versions.neoforge.asProvider().get()
     // Automatically enable neoforge AccessTransformers if the file exists
     def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
@@ -16,7 +16,7 @@ neoForge {
     }
     parchment {
         minecraftVersion = parchment_mc_version
-        mappingsVersion = parchment_date
+        mappingsVersion = libs.versions.parchment.get()
     }
     runs {
         configureEach {
@@ -46,8 +46,11 @@ neoForge {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
-    compileOnly(annotationProcessor('com.google.auto.service:auto-service:1.1.1'))
-    //localRuntime
+    compileOnly libs.auto.service
+    annotationProcessor libs.auto.service
+
+    //Optional
+    compileOnly libs.builders.jetpack.neoforge
 }
 
 javadoc {
@@ -64,7 +67,7 @@ idea {
 }
 
 modrinth {
-    token = "${project.property("MODRINTH_TOKEN")}" ?: "no value"
+    token = "${project.findProperty("MODRINTH_TOKEN") ?: "no value"}"
     projectId = "VPrmY5T9"
     versionNumber.set("$minecraft_version-$mod_version-${project.name}")
     versionType.set("release")
@@ -74,15 +77,14 @@ modrinth {
     loaders = ["neoforge"]
     debugMode = true
     dependencies {
-        //optional.project("mekanism")
-        //optional.project("iron-jetpacks")
+        optional.project("builders-jetpack-mod")
     }
     changelog.set(rootProject.file("CHANGELOG.md").text)
 }
 tasks.register('publishCurseForge', TaskPublishCurseForge) {
     group = "publishing"
     description = "Publishes jar to CurseForge"
-    apiToken = project.property("CURSEFORGE_TOKEN") ?: "no value"
+    apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
     var mainFile = upload(395069, tasks.jar)
     mainFile.displayName = "$mod_version for NeoForge $minecraft_version"
@@ -92,7 +94,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
-    //mainFile.addOptional("mekanism", "iron-jetpacks")
+    mainFile.addOptional("builders-jetpack-mod")
 }
 
 tasks.named("publish") {
