@@ -150,7 +150,7 @@ public abstract class DriftUtil {
         }
         Minecraft mc = Minecraft.getInstance();
         int yPosition = (int) (CONFIG.hudOffset() * mc.getWindow().getGuiScaledHeight());
-        int color = addOpacityToColor(hudOpacity, "EEEBF0");
+        int color = addOpacityToColor(CONFIG.enableHudFading() ? hudOpacity : 1, "EEEBF0");
         MutableComponent text = Component.translatable("hud.nocreativedrift.drift_strength", getCurDrift().getText());
         guiGraphics.drawString(mc.font, text, 2, yPosition, color);
     }
