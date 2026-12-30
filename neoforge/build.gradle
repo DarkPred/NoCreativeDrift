@@ -101,7 +101,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
-    mainFile.addOptional("iron-jetpacks", "builders-jetpack-mod", "stellaris", "oritech")
+    mainFile.addOptional("iron-jetpacks", "builders-jetpack-mod", "wooden-jetpack", "stellaris", "oritech")
 }
 
 tasks.named("publish") {
