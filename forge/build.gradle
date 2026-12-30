@@ -84,6 +84,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
     var mainFile = upload(395069, tasks.jar)
+    mainFile.displayName = "$mod_version for Forge $minecraft_version"
     mainFile.addGameVersion(game_versions.split(","))
     mainFile.addEnvironment("Client")
     mainFile.addModLoader("Forge")
