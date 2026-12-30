@@ -83,6 +83,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.releaseType = "release"
     mainFile.addRequirement("fabric-api")
     mainFile.addEmbedded("midnightlib")
+    mainFile.addOptional("iron-jetpacks-refabricated")
 }
 
 tasks.named("publish") {
