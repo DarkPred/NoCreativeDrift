@@ -33,8 +33,13 @@ public class NeoForgeClientConfig implements ClientConfig {
     }
 
     @Override
-    public boolean enableNonCreativeDrift() {
-        return !getConfig().DISABLE_NON_CREATIVE_DRIFT.get();
+    public double hudOffset() {
+        return getConfig().HUD_OFFSET.get();
+    }
+
+    @Override
+    public boolean disableNonCreativeDrift() {
+        return getConfig().DISABLE_NON_CREATIVE_DRIFT.get();
     }
 
     @Override
