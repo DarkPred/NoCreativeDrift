@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "${neoforge_loader_version_range}"
+loaderVersion = "[${neoforge_loader_min},)"
 license = "${mod_license}"
 issueTrackerURL = "https://github.com/DarkPred/NoCreativeDrift/issues"
 
@@ -17,7 +17,7 @@ displayTest = "IGNORE_ALL_VERSION"
 [[dependencies.${ mod_id }]]
 modId = "neoforge"
 type = "required"
-versionRange = "${neoforge_version_range}"
+versionRange = "[${neoforge_min},)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -27,18 +27,3 @@ type = "required"
 versionRange = "[${minecraft_version_range_lower}, ${minecraft_version_range_upper})"
 ordering = "NONE"
 side = "BOTH"
-
-[[dependencies.${ mod_id }]]
-modId = "mekanism"
-type = "optional"
-versionRange = "[10.6, 10.8)"
-ordering = "NONE"
-side = "BOTH"
-
-[[dependencies.${ mod_id }]]
-modId = "ironjetpacks"
-type = "optional"
-versionRange = "[8, 9)"
-ordering = "NONE"
-side = "BOTH"
-
