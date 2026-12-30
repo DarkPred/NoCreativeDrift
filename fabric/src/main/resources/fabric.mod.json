@@ -11,7 +11,7 @@
     "homepage": "https://www.curseforge.com/minecraft/mc-mods/nocreativedrift"
   },
   "license": "${mod_license}",
-  "icon": "assets/nocreativedrift/logo.png",
+  "icon": "logo.png",
   "environment": "*",
   "entrypoints": {
     "client": [
