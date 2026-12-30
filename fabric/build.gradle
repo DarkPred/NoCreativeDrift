@@ -29,10 +29,6 @@ dependencies {
 
     //Optional
     compileOnly libs.iron.jetpacks.refabricated
-    compileOnly libs.wooden.jetpack.fabric
-    compileOnly libs.stellaris.fabric
-    compileOnly libs.potentials.fabric
-    compileOnly libs.architectury.fabric
 }
 
 loom {
@@ -69,8 +65,6 @@ modrinth {
         required.project("fabric-api")
         embedded.project("midnightlib")
         optional.project("iron-jetpacks-refabricated")
-        optional.project("wooden-jetpack")
-        optional.project("stellaris")
     }
     changelog.set(rootProject.file("CHANGELOG.md").text)
 }

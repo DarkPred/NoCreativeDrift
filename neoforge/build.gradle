@@ -46,14 +46,7 @@ dependencies {
     annotationProcessor libs.auto.service
 
     //Optional
-    compileOnly libs.iron.jetpacks
-    compileOnly libs.wooden.jetpack.neoforge
     compileOnly libs.builders.jetpack.neoforge
-    compileOnly libs.stellaris.neoforge
-    compileOnly libs.potentials.neoforge
-    compileOnly libs.oritech
-    compileOnly libs.geckolib
-    compileOnly libs.architectury.neoforge
 }
 
 javadoc {
@@ -79,13 +72,6 @@ modrinth {
     gameVersions = game_versions.split(",").toList()
     loaders = ["neoforge"]
     debugMode = true
-    dependencies {
-        optional.project("iron-jetpacks")
-        optional.project("wooden-jetpack")
-        optional.project("builders-jetpack-mod")
-        optional.project("stellaris")
-        optional.project("oritech")
-    }
     changelog.set(rootProject.file("CHANGELOG.md").text)
 }
 tasks.register('publishCurseForge', TaskPublishCurseForge) {
@@ -101,7 +87,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
-    mainFile.addOptional("iron-jetpacks", "builders-jetpack-mod", "stellaris", "oritech")
+    mainFile.addOptional("builders-jetpack-mod")
 }
 
 tasks.named("publish") {
