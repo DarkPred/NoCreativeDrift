@@ -1,7 +1,7 @@
 ## Added
 - If there is an issue with a jetpack mod the compatibility will be disabled and the error logged
-- Added jetpack support on NeoForge for Modern Industrialization
-- Added jetpack support on Fabric for Powered Jetpacks
+- Added jetpack support on NeoForge for Modern Industrialization, Simply Jetpacks 2, Create Jetpack, Create Stuff 'N Additions, Wooden Jetpack, Builders' Jetpack Mod, Jetlytra, SolarJet, Stellaris and Oritech
+- Added jetpack support on Fabric for Powered Jetpacks, Iron Jetpacks Refabricated, Builders Jetpack, Wooden Jetpack, Stellaris and Oritech
 - Added the disableJetpackDrift config option on Fabric
 - Added the hudOffset config option on Fabric
 

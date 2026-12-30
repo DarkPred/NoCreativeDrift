@@ -23,6 +23,17 @@ This table is for Minecraft 1.21.1. A full list is on every branch
 | [Mekanism](https://modrinth.com/mod/mekanism) | ✅ | |
 | [Iron Jetpacks](https://modrinth.com/mod/iron-jetpacks) | ✅ | |
 | [Modern Industrialization](https://modrinth.com/mod/modern-industrialization) | ✅ | |
+| [Simply Jetpacks 2](https://www.curseforge.com/minecraft/mc-mods/simply-jetpacks-2) | ✅ | |
+| [Create Jetpack](https://modrinth.com/mod/create-jetpack) | ✅ | |
+| [Create Stuff 'N Additions](https://modrinth.com/mod/create-stuff-additions) | ✅ | |
+| [Builders' Jetpack Mod](https://www.curseforge.com/minecraft/mc-mods/builders-jetpack-mod) | ✅ | |
+| [Jetlytra](https://www.curseforge.com/minecraft/mc-mods/jetlytra) | ✅ | |
+| [SolarJet](https://www.curseforge.com/minecraft/mc-mods/solarjet) | ✅ | |
+| [Wooden Jetpack](https://modrinth.com/mod/wooden-jetpack) | ✅ | ✅ |
+| [Stellaris](https://modrinth.com/mod/stellaris) | ✅ | ✅ |
+| [Oritech](https://modrinth.com/mod/oritech) | ✅ | ✅ |
+| [Iron Jetpacks Refabricated](https://modrinth.com/mod/iron-jetpacks-refabricated) | | ✅ |
+| [Builders Jetpack](https://modrinth.com/mod/builders-jetpack) | | ✅ |
 | [Powered Jetpacks](https://modrinth.com/mod/powered-jetpacks) | | ✅ |
 
 ## Configuration

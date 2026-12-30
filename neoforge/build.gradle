@@ -51,6 +51,18 @@ dependencies {
     compileOnly libs.mekanism
     compileOnly libs.iron.jetpacks
     compileOnly libs.modern.industrialization
+    compileOnly libs.simplyjetpacks
+    compileOnly(libs.flightlib) { transitive = false }
+    compileOnly libs.create.stuff.additions
+    compileOnly libs.wooden.jetpack.neoforge
+    compileOnly libs.builders.jetpack.neoforge
+    compileOnly libs.jetlytra
+    compileOnly libs.solarjet
+    compileOnly libs.stellaris.neoforge
+    compileOnly libs.potentials.neoforge
+    compileOnly libs.oritech.neoforge
+    compileOnly libs.geckolib.neoforge
+    compileOnly libs.architectury.neoforge
 }
 
 javadoc {
@@ -80,6 +92,14 @@ modrinth {
         optional.project("mekanism")
         optional.project("iron-jetpacks")
         optional.project("modern-industrialization")
+        optional.project("simply-jetpacks-2")
+        optional.project("create-jetpack")
+        optional.project("create-stuff-additions")
+        optional.project("wooden-jetpack")
+        optional.project("builders-jetpack-mod")
+        optional.project("jetlytra")
+        optional.project("stellaris")
+        optional.project("oritech")
     }
     changelog.set(rootProject.file("CHANGELOG.md").text)
 }
@@ -96,7 +116,8 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
-    mainFile.addOptional("mekanism", "iron-jetpacks", "modern-industrialization")
+    mainFile.addOptional("mekanism", "iron-jetpacks", "modern-industrialization", "simply-jetpacks-2", "create-jetpack",
+            "builders-jetpack-mod", "jetlytra", "solarjet", "stellaris", "oritech")
 }
 
 tasks.named("publish") {

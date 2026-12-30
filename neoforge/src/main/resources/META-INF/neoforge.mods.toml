@@ -48,3 +48,66 @@ type = "optional"
 versionRange = "[2,3)"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "simplyjetpacks"
+type = "optional"
+versionRange = "[3, 4)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "create_jetpack"
+type = "optional"
+versionRange = "[5, 6)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "create_sa"
+type = "optional"
+versionRange = "[2, 3)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "woodenjetpack"
+type = "optional"
+versionRange = "[2, 3)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "buildersjetpackmod"
+type = "optional"
+versionRange = "[2, 3)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "jetlytra"
+type = "optional"
+versionRange = "[1, 2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "solarjet"
+type = "optional"
+versionRange = "[1, 2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "stellaris"
+type = "optional"
+versionRange = "[1, 2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "oritech"
+type = "optional"
+versionRange = "[1, 2)"
+ordering = "NONE"
+side = "BOTH"

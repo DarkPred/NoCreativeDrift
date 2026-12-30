@@ -34,6 +34,15 @@ dependencies {
     //Optional
     modCompileOnly libs.powered.jetpacks
     modCompileOnly(libs.energy) { transitive = false }
+    //Built with a newer loom so it can't be remapped. Only use classes and methods without Minecraft types
+    compileOnly libs.iron.jetpacks.refabricated
+    modCompileOnly libs.builders.jetpack.fabric
+    modCompileOnly libs.wooden.jetpack.fabric
+    modCompileOnly libs.stellaris.fabric
+    modCompileOnly libs.potentials.fabric
+    modCompileOnly libs.oritech.fabric
+    modCompileOnly libs.geckolib.fabric
+    modCompileOnly libs.architectury.fabric
 }
 
 loom {
@@ -73,6 +82,11 @@ modrinth {
         required.project("fabric-api")
         embedded.project("midnightlib")
         optional.project("powered-jetpacks")
+        optional.project("iron-jetpacks-refabricated")
+        optional.project("builders-jetpack")
+        optional.project("wooden-jetpack")
+        optional.project("stellaris")
+        optional.project("oritech")
     }
     changelog.set(rootProject.file("CHANGELOG.md").text)
 }

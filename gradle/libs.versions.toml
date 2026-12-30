@@ -23,6 +23,26 @@ iron-jetpacks = "8.0.4"
 powered-jetpacks = "1.0.6" # 1.1.0 (1.21.1) needs a newer loom
 energy = "4.1.0" # Needed for Powered Jetpacks
 modern-industrialization = "2.5.14"
+simplyjetpacks = "3.0.1"
+flightlib = "4.0.36" # Bundled with Create Jetpack
+create-stuff-additions = "jsZVY2a0" # 2.1.5.a
+builders-jetpack-neoforge = "2.0-1.21.1"
+builders-jetpack-fabric = "1.5.1+1.21.1" # Different mod than neoforge
+jetlytra = "1.0.3"
+solarjet = "10285045" # 1.0.0
+iron-jetpacks-refabricated = "iXlEK9qs" # 1.0.1
+wooden-jetpack-neoforge = "UfZ3548r" # 2.0.0
+wooden-jetpack-fabric = "vywF6qoh" # 2.0.0
+stellaris-neoforge = "5BraaKfR" # 1.4.25
+stellaris-fabric = "kW9vLfyQ" # 1.4.25
+potentials-neoforge = "EEjnSxLK" # 0.7.1 needed for Stellaris
+potentials-fabric = "cEF2AxxA" # 0.7.1 needed for Stellaris
+oritech-neoforge = "yx2kjvLF" # 1.2.15
+oritech-fabric = "nnaXgbGF" # 1.2.3
+geckolib-neoforge = "k7D9pAsm" # 4.9.6 needed for Oritech
+geckolib-fabric = "3GjkJptS" # 4.8. needed for Oritech
+architectury-neoforge = "xGfBrBzj" # 13.0.12 needed for Wooden Jetpack, Stellaris and Oritech
+architectury-fabric = "WklfM1A0" # 13.0.12 needed for Wooden Jetpack, Stellaris and Oritech
 
 # Minimum versions players need at runtime. Every "*-min" entry is exposed to
 # fabric.mod.json and neoforge.mods.toml as a snake_case placeholder, e.g. neoforge-min -> ${neoforge_min}
@@ -45,6 +65,26 @@ iron-jetpacks = { module = "maven.modrinth:iron-jetpacks", version.ref = "iron-j
 powered-jetpacks = { module = "maven.modrinth:powered-jetpacks", version.ref = "powered-jetpacks" }
 energy = { module = "teamreborn:energy", version.ref = "energy" }
 modern-industrialization = { module = "maven.modrinth:modern-industrialization", version.ref = "modern-industrialization" }
+simplyjetpacks = { module = "maven.modrinth:simply-jetpacks-2", version.ref = "simplyjetpacks" }
+flightlib = { module = "com.possible-triangle:flightlib-1.21.1-neoforge", version.ref = "flightlib" }
+create-stuff-additions = { module = "maven.modrinth:create-stuff-additions", version.ref = "create-stuff-additions" }
+builders-jetpack-neoforge = { module = "maven.modrinth:builders-jetpack-mod", version.ref = "builders-jetpack-neoforge" }
+builders-jetpack-fabric = { module = "maven.modrinth:builders-jetpack", version.ref = "builders-jetpack-fabric" }
+jetlytra = { module = "maven.modrinth:jetlytra", version.ref = "jetlytra" }
+solarjet = { module = "curse.maven:solarjet-1873056", version.ref = "solarjet" }
+iron-jetpacks-refabricated = { module = "maven.modrinth:iron-jetpacks-refabricated", version.ref = "iron-jetpacks-refabricated" }
+wooden-jetpack-neoforge = { module = "maven.modrinth:wooden-jetpack", version.ref = "wooden-jetpack-neoforge" }
+wooden-jetpack-fabric = { module = "maven.modrinth:wooden-jetpack", version.ref = "wooden-jetpack-fabric" }
+stellaris-neoforge = { module = "maven.modrinth:stellaris", version.ref = "stellaris-neoforge" }
+stellaris-fabric = { module = "maven.modrinth:stellaris", version.ref = "stellaris-fabric" }
+potentials-neoforge = { module = "maven.modrinth:potentials", version.ref = "potentials-neoforge" }
+potentials-fabric = { module = "maven.modrinth:potentials", version.ref = "potentials-fabric" }
+oritech-neoforge = { module = "maven.modrinth:oritech", version.ref = "oritech-neoforge" }
+oritech-fabric = { module = "maven.modrinth:oritech", version.ref = "oritech-fabric" }
+geckolib-neoforge = { module = "maven.modrinth:geckolib", version.ref = "geckolib-neoforge" }
+geckolib-fabric = { module = "maven.modrinth:geckolib", version.ref = "geckolib-fabric" }
+architectury-neoforge = { module = "maven.modrinth:architectury-api", version.ref = "architectury-neoforge" }
+architectury-fabric = { module = "maven.modrinth:architectury-api", version.ref = "architectury-fabric" }
 
 [plugins]
 loom = { id = "fabric-loom", version.ref = "loom" }
