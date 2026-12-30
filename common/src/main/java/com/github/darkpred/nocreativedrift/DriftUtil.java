@@ -2,7 +2,6 @@ package com.github.darkpred.nocreativedrift;
 
 import com.github.darkpred.nocreativedrift.compat.JetpackCompat;
 import com.github.darkpred.nocreativedrift.platform.Services;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
@@ -143,7 +142,7 @@ public abstract class DriftUtil {
         return ret;
     }
 
-    public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker partialTick) {
+    public void render(GuiGraphicsExtractor guiGraphics) {
         if (!Services.CONFIG.enableHudMessage()) {
             return;
         }

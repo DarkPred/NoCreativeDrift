@@ -27,3 +27,17 @@ type = "required"
 versionRange = "[${minecraft_version_range_lower}, ${minecraft_version_range_upper})"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "mekanism"
+type = "optional"
+versionRange = "[10.8, 10.9)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "ironjetpacks"
+type = "optional"
+versionRange = "[9,)"
+ordering = "NONE"
+side = "BOTH"

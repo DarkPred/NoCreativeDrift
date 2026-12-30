@@ -46,6 +46,8 @@ dependencies {
     annotationProcessor libs.auto.service
 
     //Optional
+    compileOnly libs.mekanism
+    compileOnly libs.iron.jetpacks
 }
 
 javadoc {
@@ -72,6 +74,10 @@ modrinth {
     loaders = ["neoforge"]
     debugMode = true
     changelog.set(rootProject.file("CHANGELOG.md").text)
+    dependencies {
+        optional.project("mekanism")
+        optional.project("iron-jetpacks")
+    }
 }
 tasks.register('publishCurseForge', TaskPublishCurseForge) {
     group = "publishing"
@@ -86,6 +92,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
+    mainFile.addOptional("mekanism", "iron-jetpacks")
 }
 
 tasks.named("publish") {

@@ -5,16 +5,16 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 
 @EventBusSubscriber(value = Dist.CLIENT)
 public class ClientRegistration {
 
     @SubscribeEvent
-    public static void onRegisterGuiOverlaysEvent(RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiLayers.HOTBAR, Identifier.fromNamespaceAndPath(NoCreativeDriftMod.MOD_ID, "drift_hud"),
+    public static void onRegisterGuiOverlaysEvent(RegisterHudLayersEvent event) {
+        event.registerAbove(VanillaHudLayers.HOTBAR, Identifier.fromNamespaceAndPath(NoCreativeDriftMod.MOD_ID, "drift_hud"),
                 Services.DRIFT_UTIL::render);
     }
 

@@ -16,11 +16,13 @@ Download: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/nocreativedr
 
 ## Supported jetpacks
 
-This table is for Minecraft 26.3. A full list is on every branch
+This table is for Minecraft 26.4.1. A full list is on every branch
 
 | Mod | NeoForge | Fabric |
 |---|:---:|:---:|
-| [Iron Jetpacks Refabricated](https://modrinth.com/mod/iron-jetpacks-refabricated) | | ✅ |
+| [Mekanism](https://modrinth.com/mod/mekanism) | ✅ | |
+| [Iron Jetpacks](https://modrinth.com/mod/iron-jetpacks) (no 26.4.1 yet) | ✅ | |
+| [Iron Jetpacks Refabricated](https://modrinth.com/mod/iron-jetpacks-refabricated) (no 26.4.1 yet) | | ✅ |
 
 ## Configuration
 

@@ -1,7 +1,8 @@
-**Update to 26.3**
+**Update to 26.4.1**
 
 ## Added
 - If there is an issue with a jetpack mod the compatibility will be disabled and the error logged
+- Added jetpack support on NeoForge for Mekanism and Iron Jetpacks
 - Added jetpack support on Fabric for Iron Jetpacks Refabricated
 - Added the `disableJetpackDrift` config option on Fabric
 - Added the `hudOffset` config option on Fabric
