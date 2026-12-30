@@ -1,13 +1,13 @@
 plugins {
     id 'multiloader-common'
-    id 'net.neoforged.moddev'
+    alias(libs.plugins.moddev)
 }
 
 neoForge {
-    neoFormVersion = neo_form_version
+    neoFormVersion = libs.versions.neo.form.get()
     parchment {
         minecraftVersion = parchment_mc_version
-        mappingsVersion = parchment_date
+        mappingsVersion = libs.versions.parchment.get()
     }
 }
 
