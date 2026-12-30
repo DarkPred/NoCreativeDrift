@@ -9,30 +9,30 @@ plugins {
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings(loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${parchment_mc_version}:${libs.versions.parchment.get()}@zip")
-    })
 
     compileOnly libs.auto.service
     annotationProcessor libs.auto.service
 
-    modImplementation libs.fabric.loader
+    implementation libs.fabric.loader
     Set<String> apiModules = [
             "fabric-api-base",
             "fabric-lifecycle-events-v1",
             "fabric-rendering-v1",
-            "fabric-key-binding-api-v1"
+            "fabric-key-mapping-api-v1"
     ]
     apiModules.forEach {
-        modCompileOnly(fabricApi.module(it, libs.versions.fabric.api.get()))
+        compileOnly(fabricApi.module(it, libs.versions.fabric.api.get()))
     }
-    modRuntimeOnly libs.fabric.api
-    modImplementation libs.midnightlib
+    runtimeOnly libs.fabric.api
+    implementation libs.midnightlib
     include libs.midnightlib
 
     //Optional
-    modCompileOnly libs.iron.jetpacks.refabricated
+    compileOnly libs.iron.jetpacks.refabricated
+    compileOnly libs.wooden.jetpack.fabric
+    compileOnly libs.stellaris.fabric
+    compileOnly libs.potentials.fabric
+    compileOnly libs.architectury.fabric
 }
 
 loom {
@@ -61,7 +61,7 @@ modrinth {
     projectId = "VPrmY5T9"
     versionNumber.set("$minecraft_version-$mod_version-${project.name}")
     versionType.set("release")
-    uploadFile.set(tasks.remapJar)
+    uploadFile.set(tasks.jar)
     versionName = "$mod_version for Fabric $minecraft_version"
     gameVersions = game_versions.split(",").toList()
     debugMode = true
@@ -69,6 +69,8 @@ modrinth {
         required.project("fabric-api")
         embedded.project("midnightlib")
         optional.project("iron-jetpacks-refabricated")
+        optional.project("wooden-jetpack")
+        optional.project("stellaris")
     }
     changelog.set(rootProject.file("CHANGELOG.md").text)
 }
@@ -77,7 +79,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     description = "Publishes jar to CurseForge"
     apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
-    var mainFile = upload(395069, tasks.remapJar)
+    var mainFile = upload(395069, tasks.jar)
     mainFile.displayName = "$mod_version for Fabric $minecraft_version"
     mainFile.addGameVersion(game_versions.split(","))
     mainFile.addEnvironment("Client")

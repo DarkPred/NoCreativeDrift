@@ -5,10 +5,6 @@ plugins {
 
 neoForge {
     neoFormVersion = libs.versions.neo.form.get()
-    parchment {
-        minecraftVersion = parchment_mc_version
-        mappingsVersion = libs.versions.parchment.get()
-    }
 }
 
 configurations {

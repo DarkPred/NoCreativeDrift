@@ -4,7 +4,7 @@ import com.github.darkpred.nocreativedrift.compat.JetpackCompat;
 import com.github.darkpred.nocreativedrift.platform.Services;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -143,7 +143,7 @@ public abstract class DriftUtil {
         return ret;
     }
 
-    public void render(GuiGraphics guiGraphics, DeltaTracker partialTick) {
+    public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker partialTick) {
         if (!Services.CONFIG.enableHudMessage()) {
             return;
         }
@@ -154,7 +154,7 @@ public abstract class DriftUtil {
         int yPosition = (int) (CONFIG.hudOffset() * mc.getWindow().getGuiScaledHeight());
         int color = addOpacityToColor(CONFIG.enableHudFading() ? hudOpacity : 1, "EEEBF0");
         MutableComponent text = Component.translatable("hud.nocreativedrift.drift_strength", getCurDrift().getText());
-        guiGraphics.drawString(mc.font, text, 2, yPosition, color);
+        guiGraphics.text(mc.font, text, 2, yPosition, color);
     }
 
     /**

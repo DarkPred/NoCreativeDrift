@@ -34,3 +34,31 @@ type = "optional"
 versionRange = "[3, 4)"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "ironjetpacks"
+type = "optional"
+versionRange = "[9, 10)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "woodenjetpack"
+type = "optional"
+versionRange = "[2, 3)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "stellaris"
+type = "optional"
+versionRange = "[2, 3)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "oritech"
+type = "optional"
+versionRange = "[2, 3)"
+ordering = "NONE"
+side = "BOTH"

@@ -1,30 +1,40 @@
 [versions]
 # Gradle plugins
 loom = "1.16-SNAPSHOT"
-moddev = "2.0.137"
+moddev = "2.0.152"
 idea-ext = "1.4.1"
 minotaur = "2.+"
 curseforgegradle = "1.1.25"
 
 # Platform
-fabric-loader = "0.18.4"
-fabric-api = "0.141.1+1.21.11"
-neoforge = "21.11.25-beta"
-neo-form = "1.21.11-20251209.172050"
-parchment = "2025.10.12"
+fabric-loader = "0.20.1"
+fabric-api = "0.155.5+26.1.2"
+neoforge = "26.1.2.130"
+neo-form = "26.1.2-2"
 
 # Required
 auto-service = "1.1.1"
-midnightlib = "1.9.2+1.21.11-fabric"
+midnightlib = "1.10.1+26.1-fabric"
 
 # Optional integrations
-builders-jetpack-neoforge = "8634590" # 3.4b
-iron-jetpacks-refabricated = "rToNdh7k" # 1.0.2. Needs loom 1.16 or newer
+builders-jetpack-neoforge = "8634593" # 3.5b
+iron-jetpacks-refabricated = "rPwti6HS" # 1.0.2
+iron-jetpacks = "9.0.4"
+wooden-jetpack-neoforge = "iDynDpSD" # 2.0.0
+wooden-jetpack-fabric = "7HG3P1lj" # 2.0.0
+stellaris-neoforge = "XRcXS6e8" # 2.0.12
+stellaris-fabric = "ATpN4DJJ" # 2.0.12
+potentials-neoforge = "PggjFA9m" # 0.12.0 needed for Stellaris
+potentials-fabric = "Zp852tXM" # 0.12.0 needed for Stellaris
+oritech = "ZJ7bP5Jm" # 2.0.0-exp17
+geckolib = "1MNDO4Vd" # 5.5.3 needed for Oritech
+architectury-neoforge = "x44X7Ymh" # 20.2.21 needed for Wooden Jetpack and Stellaris
+architectury-fabric = "RSbNgLMV" # 20.2.21 needed for Wooden Jetpack and Stellaris
 
 # Minimum versions players need at runtime. Every "*-min" entry is exposed to
 # fabric.mod.json and neoforge.mods.toml as a snake_case placeholder, e.g. neoforge-min -> ${neoforge_min}
-fabric-loader-min = "0.17.3"
-neoforge-min = "21.11"
+fabric-loader-min = "0.18.4"
+neoforge-min = "26.1.2"
 neoforge-loader-min = "4"
 
 [libraries]
@@ -39,9 +49,20 @@ midnightlib = { module = "maven.modrinth:midnightlib", version.ref = "midnightli
 # Optional
 builders-jetpack-neoforge = { module = "curse.maven:builders-jetpack-mod-933053", version.ref = "builders-jetpack-neoforge" }
 iron-jetpacks-refabricated = { module = "maven.modrinth:iron-jetpacks-refabricated", version.ref = "iron-jetpacks-refabricated" }
+iron-jetpacks = { module = "maven.modrinth:iron-jetpacks", version.ref = "iron-jetpacks" }
+wooden-jetpack-neoforge = { module = "maven.modrinth:wooden-jetpack", version.ref = "wooden-jetpack-neoforge" }
+wooden-jetpack-fabric = { module = "maven.modrinth:wooden-jetpack", version.ref = "wooden-jetpack-fabric" }
+stellaris-neoforge = { module = "maven.modrinth:stellaris", version.ref = "stellaris-neoforge" }
+stellaris-fabric = { module = "maven.modrinth:stellaris", version.ref = "stellaris-fabric" }
+potentials-neoforge = { module = "maven.modrinth:potentials", version.ref = "potentials-neoforge" }
+potentials-fabric = { module = "maven.modrinth:potentials", version.ref = "potentials-fabric" }
+oritech = { module = "maven.modrinth:oritech", version.ref = "oritech" }
+geckolib = { module = "maven.modrinth:geckolib", version.ref = "geckolib" }
+architectury-neoforge = { module = "maven.modrinth:architectury-api", version.ref = "architectury-neoforge" }
+architectury-fabric = { module = "maven.modrinth:architectury-api", version.ref = "architectury-fabric" }
 
 [plugins]
-loom = { id = "fabric-loom", version.ref = "loom" }
+loom = { id = "net.fabricmc.fabric-loom", version.ref = "loom" }
 moddev = { id = "net.neoforged.moddev", version.ref = "moddev" }
 idea-ext = { id = "org.jetbrains.gradle.plugin.idea-ext", version.ref = "idea-ext" }
 minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }

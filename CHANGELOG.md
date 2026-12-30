@@ -1,7 +1,9 @@
+**Update to 26.1.2**
+
 ## Added
 - If there is an issue with a jetpack mod the compatibility will be disabled and the error logged
-- Added jetpack support on NeoForge for Builders' Jetpack Mod
-- Added jetpack support on Fabric for Iron Jetpacks Refabricated
+- Added jetpack support on NeoForge for Builders' Jetpack Mod, Wooden Jetpack, Stellaris and Oritech
+- Added jetpack support on Fabric for Iron Jetpacks Refabricated, Wooden Jetpack and Stellaris
 - Added the `disableJetpackDrift` config option on Fabric
 - Added the `hudOffset` config option on Fabric
 
