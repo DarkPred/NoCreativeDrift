@@ -91,6 +91,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
     var mainFile = upload(395069, tasks.remapJar)
+    mainFile.displayName = "$mod_version for Fabric $minecraft_version"
     mainFile.addGameVersion(game_versions.split(","))
     mainFile.addEnvironment("Client")
     mainFile.addModLoader("Fabric")
@@ -99,6 +100,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.releaseType = "release"
     mainFile.addRequirement("fabric-api")
     mainFile.addEmbedded("midnightlib")
+    mainFile.addOptional("create-jetpack", "create-stuff-additions", "modern-industrialization", "builders-jetpack")
 }
 
 tasks.named("publish") {

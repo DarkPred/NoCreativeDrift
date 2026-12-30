@@ -104,13 +104,14 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
     var mainFile = upload(395069, tasks.jar)
+    mainFile.displayName = "$mod_version for Forge $minecraft_version"
     mainFile.addGameVersion(game_versions.split(","))
     mainFile.addEnvironment("Client")
     mainFile.addModLoader("Forge", "NeoForge")
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = "release"
-    mainFile.addOptional("simply-jetpacks-2", "iron-jetpacks", "mekanism", "builders-jetpack-mod")
+    mainFile.addOptional("create-jetpack", "create-stuff-additions", "simply-jetpacks-2", "iron-jetpacks", "mekanism", "builders-jetpack-mod")
 }
 
 tasks.named("publish") {
