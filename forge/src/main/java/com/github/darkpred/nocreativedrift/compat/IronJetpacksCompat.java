@@ -7,6 +7,6 @@ public class IronJetpacksCompat implements JetpackCompat {
 
     @Override
     public boolean isJetpackOn(LocalPlayer player) {
-        return JetpackUtils.isFlying(player);
+        return !player.isFallFlying() && JetpackUtils.isFlying(player);
     }
 }
