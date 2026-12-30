@@ -11,7 +11,7 @@ public class JetlytraCompat implements JetpackCompat {
     @Override
     public boolean isJetpackOn(LocalPlayer player) {
         ItemStack itemStack = JetlytraSlotHelper.getWornJetlytra(player);
-        if (player.isSwimming() || !JetlytraItems.isJetpackAvailable(itemStack)) {
+        if (player.isFallFlying() || player.isSwimming() || !JetlytraItems.isJetpackAvailable(itemStack)) {
             return false;
         }
         return switch (ClientJetpackState.getState()) {
